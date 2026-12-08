@@ -1,0 +1,415 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+
+/* Base Reset & Relative Root Scaling */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  background-color: #F8FAFC;
+  color: #1E293B;
+  line-height: 1.6;
+}
+
+/* ==========================================================================
+   Keyframe Animations
+   ========================================================================== */
+
+/* Color-changing animation for Hero role title */
+@keyframes colorShift {
+  0% {
+    color: #FF6B4A;
+  }
+  33% {
+    color: #0047AB;
+  }
+  66% {
+    color: #E11D48;
+  }
+  100% {
+    color: #FF6B4A;
+  }
+}
+
+/* Subtle fade-in slide animation on load */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.8s ease-out both;
+}
+
+/* ==========================================================================
+   Header & Flexbox Navigation
+   ========================================================================== */
+.main-header {
+  background-color: #0047AB;
+  color: #FFFFFF;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 0.125rem 0.5rem rgba(0, 0, 0, 0.1);
+}
+
+.header-container {
+  max-width: 75rem;
+  width: 92%;
+  margin: 0 auto;
+  padding: 1rem 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.brand-logo {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.nav-list {
+  list-style: none;
+  display: flex;
+  gap: 1.5rem;
+}
+
+.nav-list a {
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.3rem;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.nav-list a:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-0.1rem);
+}
+
+/* ==========================================================================
+   Hero Section (Flexbox)
+   ========================================================================== */
+.hero-section {
+  max-width: 75rem;
+  width: 92%;
+  margin: 0 auto;
+  padding: 3.5rem 0 2.5rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 2rem;
+  animation: fadeInUp 0.7s ease-out;
+}
+
+.hero-text {
+  flex: 1;
+}
+
+.hero-text h1 {
+  font-size: clamp(2.2rem, 4.5vw, 3.5rem);
+  font-weight: 800;
+  color: #1E293B;
+  line-height: 1.15;
+}
+
+.animated-role {
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  font-weight: 800;
+  line-height: 1.2;
+  margin: 0.4rem 0 1rem;
+  animation: colorShift 5s infinite ease-in-out;
+}
+
+.hero-text p {
+  font-size: 1rem;
+  color: #475569;
+  max-width: 34rem;
+}
+
+.hero-image {
+  flex-shrink: 0;
+}
+
+.profile-img {
+  width: 17rem;
+  height: 17rem;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 0.3rem solid #FFFFFF;
+  box-shadow: 0 0.75rem 1.75rem rgba(0, 71, 171, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.profile-img:hover {
+  transform: scale(1.03);
+}
+
+/* ==========================================================================
+   Shared Section Layout
+   ========================================================================== */
+.section-container {
+  max-width: 75rem;
+  width: 92%;
+  margin: 0 auto;
+  padding: 2.5rem 0;
+}
+
+.section-title {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 1.25rem;
+}
+
+.about-text {
+  font-size: 0.95rem;
+  color: #475569;
+  line-height: 1.75;
+}
+
+/* ==========================================================================
+   Skills Section (CSS Grid)
+   ========================================================================== */
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: 1.25rem;
+}
+
+.skill-card {
+  background-color: #0047AB;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 1.5rem 1rem;
+  border-radius: 0.5rem;
+  box-shadow: 0 0.25rem 0.75rem rgba(0, 71, 171, 0.15);
+  transition: transform 0.25s ease, background-color 0.25s ease;
+}
+
+.skill-card:hover {
+  transform: translateY(-0.3rem);
+  background-color: #003380;
+}
+
+.skill-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.skill-card p {
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+
+/* ==========================================================================
+   Projects Section (CSS Grid)
+   ========================================================================== */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  max-width: 52rem;
+  margin: 0 auto;
+}
+
+.project-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E2E8F0;
+  border-radius: 0.6rem;
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+  box-shadow: 0 0.25rem 0.6rem rgba(0, 0, 0, 0.04);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.project-card:hover {
+  transform: translateY(-0.25rem);
+  border-color: #0047AB;
+  box-shadow: 0 0.6rem 1.25rem rgba(0, 71, 171, 0.1);
+}
+
+.project-card h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1E293B;
+  margin-bottom: 0.5rem;
+}
+
+.project-card p {
+  font-size: 0.9rem;
+  color: #475569;
+}
+
+/* ==========================================================================
+   Contact Section & Card Form
+   ========================================================================== */
+.contact-card {
+  max-width: 28rem;
+  margin: 0 auto;
+  background-color: #FFFFFF;
+  padding: 2rem 1.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid #E2E8F0;
+  box-shadow: 0 0.5rem 1.5rem rgba(0, 0, 0, 0.06);
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.form-group label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #334155;
+}
+
+.form-group input,
+.form-group textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid #93C5FD;
+  border-radius: 0.35rem;
+  font-family: inherit;
+  font-size: 0.875rem;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #0047AB;
+  box-shadow: 0 0 0 0.2rem rgba(0, 71, 171, 0.15);
+}
+
+.btn-primary {
+  background-color: #0047AB;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 0.35rem;
+  padding: 0.75rem;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  margin-top: 0.5rem;
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.btn-primary:hover {
+  background-color: #003380;
+  transform: translateY(-0.1rem);
+}
+
+/* ==========================================================================
+   Fixed Back-to-Top & Footer
+   ========================================================================== */
+.back-to-top {
+  position: fixed;
+  bottom: 1.25rem;
+  right: 1.25rem;
+  background-color: #0047AB;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-size: 0.825rem;
+  font-weight: 600;
+  padding: 0.65rem 1rem;
+  border-radius: 0.4rem;
+  box-shadow: 0 0.3rem 0.75rem rgba(0, 0, 0, 0.2);
+  transition: background-color 0.25s ease, transform 0.2s ease;
+}
+
+.back-to-top:hover {
+  background-color: #003380;
+  transform: translateY(-0.15rem);
+}
+
+.main-footer {
+  background-color: #0047AB;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 1.1rem;
+  font-size: 0.85rem;
+  margin-top: 2.5rem;
+}
+
+/* ==========================================================================
+   Responsive Media Queries (Tablet & Mobile)
+   ========================================================================== */
+
+/* Tablet Breakpoint (<= 768px) */
+@media (max-width: 768px) {
+  .hero-section {
+    flex-direction: column-reverse;
+    text-align: center;
+    padding: 2.5rem 0 1.5rem;
+  }
+
+  .hero-text p {
+    margin: 0 auto;
+  }
+
+  .profile-img {
+    width: 13.5rem;
+    height: 13.5rem;
+  }
+
+  .section-title {
+    text-align: center;
+  }
+}
+
+/* Mobile Breakpoint (<= 480px) */
+@media (max-width: 480px) {
+  .header-container {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .nav-list {
+    gap: 0.6rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .nav-list a {
+    font-size: 0.825rem;
+    padding: 0.3rem 0.55rem;
+  }
+
+  .profile-img {
+    width: 11rem;
+    height: 11rem;
+  }
+
+  .contact-card {
+    padding: 1.5rem 1.15rem;
+  }
+}
